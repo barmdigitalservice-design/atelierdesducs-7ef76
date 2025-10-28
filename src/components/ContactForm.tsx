@@ -3,17 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: ""
   });
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast.error("Veuillez remplir tous les champs");
@@ -22,11 +20,13 @@ const ContactForm = () => {
 
     // Simulate form submission
     toast.success("Message envoyé avec succès! Nous vous contacterons bientôt.");
-    setFormData({ name: "", email: "", message: "" });
+    setFormData({
+      name: "",
+      email: "",
+      message: ""
+    });
   };
-
-  return (
-    <section className="py-20 px-6 bg-secondary/30">
+  return <section className="py-20 px-6 bg-secondary/30">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -45,50 +45,33 @@ const ContactForm = () => {
               <label htmlFor="name" className="text-sm font-medium text-primary">
                 Nom complet *
               </label>
-              <Input
-                id="name"
-                type="text"
-                placeholder="Votre nom"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="border-border focus:border-accent focus:ring-accent"
-                required
-              />
+              <Input id="name" type="text" placeholder="Votre nom" value={formData.name} onChange={e => setFormData({
+              ...formData,
+              name: e.target.value
+            })} className="border-border focus:border-accent focus:ring-accent" required />
             </div>
 
             <div className="space-y-2">
               <label htmlFor="email" className="text-sm font-medium text-primary">
                 Adresse e-mail *
               </label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="votre@email.com"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="border-border focus:border-accent focus:ring-accent"
-                required
-              />
+              <Input id="email" type="email" placeholder="votre@email.com" value={formData.email} onChange={e => setFormData({
+              ...formData,
+              email: e.target.value
+            })} className="border-border focus:border-accent focus:ring-accent" required />
             </div>
 
             <div className="space-y-2">
               <label htmlFor="message" className="text-sm font-medium text-primary">
                 Message *
               </label>
-              <Textarea
-                id="message"
-                placeholder="Votre message..."
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="min-h-[150px] border-border focus:border-accent focus:ring-accent resize-none"
-                required
-              />
+              <Textarea id="message" placeholder="Votre message..." value={formData.message} onChange={e => setFormData({
+              ...formData,
+              message: e.target.value
+            })} className="min-h-[150px] border-border focus:border-accent focus:ring-accent resize-none" required />
             </div>
 
-            <Button 
-              type="submit" 
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold py-6 rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
-            >
+            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold py-6 rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
               Envoyer le message
             </Button>
           </form>
@@ -149,23 +132,15 @@ const ContactForm = () => {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Lundi - Vendredi</span>
-                  <span className="font-semibold">8h - 18h</span>
+                  <span className="font-semibold">8h - 17h</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Samedi</span>
-                  <span className="font-semibold">9h - 13h</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Dimanche</span>
-                  <span className="font-semibold">Fermé</span>
-                </div>
+                
+                
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default ContactForm;
