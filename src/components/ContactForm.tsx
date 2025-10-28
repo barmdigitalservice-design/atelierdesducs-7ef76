@@ -90,8 +90,8 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-primary">Email</p>
-                    <a href="mailto:contact@atelierdesducs.fr" className="text-muted-foreground hover:text-accent transition-colors">
-                      contact@atelierdesducs.fr
+                    <a href="mailto:contact@latelierdesducs.fr" className="text-muted-foreground hover:text-accent transition-colors">
+                      contact@latelierdesducs.fr
                     </a>
                   </div>
                 </div>
@@ -104,8 +104,8 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-primary">Téléphone</p>
-                    <a href="tel:+33240123456" className="text-muted-foreground hover:text-accent transition-colors">
-                      +33 (0)2 40 12 34 56
+                    <a href="tel:+33251729244" className="text-muted-foreground hover:text-accent transition-colors">
+                      02 51 72 92 44
                     </a>
                   </div>
                 </div>
@@ -120,7 +120,9 @@ const ContactForm = () => {
                   <div>
                     <p className="font-semibold text-primary">Adresse</p>
                     <p className="text-muted-foreground">
-                      Nantes, France
+                      MiN de Nantes Métropole<br />
+                      71, boulevard Alfred Nobel<br />
+                      44400 Rezé
                     </p>
                   </div>
                 </div>
