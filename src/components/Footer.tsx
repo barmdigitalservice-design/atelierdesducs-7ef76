@@ -39,9 +39,11 @@ const Footer = () => {
           <div>
             <h3 className="font-bold text-lg mb-4 text-accent">Contact</h3>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
-              <li>contact@addnantes.fr</li>
-              <li>+33 (0)2 40 12 34 56</li>
-              <li>Nantes, France</li>
+              <li>contact@latelierdesducs.fr</li>
+              <li>02 51 72 92 44</li>
+              <li>MiN de Nantes Métropole</li>
+              <li>71, boulevard Alfred Nobel</li>
+              <li>44400 Rezé</li>
             </ul>
           </div>
         </div>

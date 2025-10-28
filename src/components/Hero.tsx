@@ -11,7 +11,7 @@ const Hero = () => {
           backgroundImage: `url(${bannerBg})`,
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/85 to-primary/75" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/40 to-primary/30" />
       </div>
       
       {/* Content */}
