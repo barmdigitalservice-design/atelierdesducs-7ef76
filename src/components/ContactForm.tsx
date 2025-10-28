@@ -30,7 +30,7 @@ const ContactForm = () => {
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Contactez-nous
+            Contactez L'Atelier des Ducs
           </h2>
           <div className="h-1 w-24 mx-auto mb-6 bg-gradient-to-r from-accent via-accent to-transparent" />
           <p className="text-lg text-muted-foreground">
@@ -90,8 +90,8 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-primary">Email</p>
-                    <a href="mailto:contact@addnantes.fr" className="text-muted-foreground hover:text-accent transition-colors">
-                      contact@addnantes.fr
+                    <a href="mailto:contact@atelierdesducs.fr" className="text-muted-foreground hover:text-accent transition-colors">
+                      contact@atelierdesducs.fr
                     </a>
                   </div>
                 </div>

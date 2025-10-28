@@ -27,8 +27,8 @@ const Hero = () => {
               L'Atelier des Ducs
             </h1>
             <div className="h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-accent to-transparent" />
-            <p className="text-xl md:text-2xl text-primary-foreground/90 font-light">
-              Nantes
+            <p className="text-xl md:text-2xl text-primary-foreground/90 font-light uppercase tracking-widest">
+              Savoir-Faire Professionnel depuis 1981
             </p>
           </div>
         </div>
