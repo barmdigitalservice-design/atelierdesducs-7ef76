@@ -26,7 +26,7 @@ const ContactForm = () => {
       message: ""
     });
   };
-  return <section className="py-20 px-6 bg-secondary/30">
+  return <section id="contact" className="py-20 px-6 bg-secondary/30">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">

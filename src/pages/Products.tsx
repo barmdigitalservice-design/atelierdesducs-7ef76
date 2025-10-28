@@ -14,6 +14,7 @@ import saumonFume from "@/assets/saumon-fume.jpg";
 import thonFume from "@/assets/thon-fume.jpg";
 import truiteFumee from "@/assets/truite-fumee.jpg";
 import viandesImg from "@/assets/viandes.jpg";
+import entrecoteFumee from "@/assets/entrecote-fumee.jpg";
 
 const Products = () => {
   const fishProducts = [
@@ -48,6 +49,16 @@ const Products = () => {
               </Link>
               <Link to="/produits" className="text-accent font-bold">
                 Nos Produits
+              </Link>
+              <Link 
+                to="/#contact" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.href = '/#contact';
+                }}
+                className="text-primary-foreground hover:text-accent transition-colors font-medium"
+              >
+                Contact
               </Link>
             </nav>
           </div>
@@ -168,9 +179,32 @@ const Products = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Entrecôte Fumée */}
+            <div className="group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 animate-fade-in bg-card border border-border">
+              <div className="aspect-square overflow-hidden">
+                <img
+                  src={entrecoteFumee}
+                  alt="Entrecôte Fumée"
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                <h3 className="text-2xl font-bold text-primary-foreground mb-2">Entrecôte Fumée</h3>
+                <div className="h-1 w-16 bg-accent mb-3" />
+                <p className="text-primary-foreground/90 text-sm">
+                  Qualité premium • Fumage artisanal
+                </p>
+              </div>
+              <div className="absolute top-6 left-6 bg-accent text-accent-foreground px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                Entrecôte Fumée
+              </div>
+            </div>
+
+            {/* Image générique viandes */}
             <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-card border border-border">
-              <div className="aspect-[16/9] overflow-hidden">
+              <div className="aspect-square overflow-hidden">
                 <img
                   src={viandesImg}
                   alt="Les Viandes"
@@ -178,14 +212,13 @@ const Products = () => {
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/40 to-transparent flex items-end">
-                <div className="p-12 w-full">
-                  <h3 className="text-4xl font-bold text-primary-foreground mb-4">
+                <div className="p-8 w-full">
+                  <h3 className="text-3xl font-bold text-primary-foreground mb-4">
                     Notre Gamme de Viandes Premium
                   </h3>
-                  <div className="h-1 w-24 bg-accent mb-6" />
-                  <p className="text-xl text-primary-foreground/90 max-w-2xl">
-                    Découvrez notre sélection de viandes de qualité supérieure, choisies avec rigueur
-                    et préparées selon les règles de l'art.
+                  <div className="h-1 w-16 bg-accent mb-4" />
+                  <p className="text-lg text-primary-foreground/90">
+                    Découvrez notre sélection de viandes de qualité supérieure
                   </p>
                 </div>
               </div>

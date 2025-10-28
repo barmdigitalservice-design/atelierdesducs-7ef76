@@ -1,7 +1,9 @@
 import viandesImage from "@/assets/viandes.jpg";
 import poissonsImage from "@/assets/poissons.jpg";
 import fumesImage from "@/assets/fumes.jpg";
-import engagementBg from "@/assets/engagement-bg.png";
+import engagement1 from "@/assets/engagement-1.jpg";
+import engagement2 from "@/assets/engagement-2.jpg";
+import engagement3 from "@/assets/engagement-3.jpg";
 
 const Welcome = () => {
   return (
@@ -23,51 +25,66 @@ const Welcome = () => {
         </div>
 
         {/* Nos Engagements Section */}
-        <div className="mb-20 relative rounded-2xl overflow-hidden">
-          <div 
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${engagementBg})` }}
-          />
-          <div className="absolute inset-0 bg-primary/70" />
-          <div className="relative z-10 py-16 px-8">
-            <h3 className="text-3xl md:text-4xl font-bold text-white text-center mb-12">
-              Nos Engagements
-            </h3>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="group p-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300">
-                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h4 className="text-xl font-semibold text-white mb-3 text-center">Excellence à la portée de tous</h4>
-                <p className="text-white/90 text-center">
-                  Des produits professionnels de haute qualité désormais accessibles aux particuliers
-                </p>
+        <div className="mb-20">
+          <h3 className="text-3xl md:text-4xl font-bold text-primary text-center mb-12">
+            Nos Engagements
+          </h3>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Engagement 1 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500">
+              <div className="aspect-[4/5] overflow-hidden">
+                <img 
+                  src={engagement1} 
+                  alt="Excellence à la portée de tous" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                />
               </div>
-
-              <div className="group p-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300">
-                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                  </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/60 to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <h4 className="text-xl font-semibold text-white mb-3">Excellence à la portée de tous</h4>
+                  <p className="text-white/90">
+                    Des produits professionnels de haute qualité désormais accessibles aux particuliers
+                  </p>
                 </div>
-                <h4 className="text-xl font-semibold text-white mb-3 text-center">Formats adaptés au grand public</h4>
-                <p className="text-white/90 text-center">
-                  Conditionnement pensé pour répondre aux besoins des particuliers
-                </p>
               </div>
+            </div>
 
-              <div className="group p-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300">
-                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
+            {/* Engagement 2 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500">
+              <div className="aspect-[4/5] overflow-hidden">
+                <img 
+                  src={engagement2} 
+                  alt="Formats adaptés au grand public" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/60 to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <h4 className="text-xl font-semibold text-white mb-3">Formats adaptés au grand public</h4>
+                  <p className="text-white/90">
+                    Conditionnement pensé pour répondre aux besoins des particuliers
+                  </p>
                 </div>
-                <h4 className="text-xl font-semibold text-white mb-3 text-center">Fraîcheur garantie</h4>
-                <p className="text-white/90 text-center">
-                  Un conditionnement garantissant fraîcheur et préservation du goût
-                </p>
+              </div>
+            </div>
+
+            {/* Engagement 3 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500">
+              <div className="aspect-[4/5] overflow-hidden">
+                <img 
+                  src={engagement3} 
+                  alt="Fraîcheur garantie" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/60 to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <h4 className="text-xl font-semibold text-white mb-3">Fraîcheur garantie</h4>
+                  <p className="text-white/90">
+                    Un conditionnement garantissant fraîcheur et préservation du goût
+                  </p>
+                </div>
               </div>
             </div>
           </div>
