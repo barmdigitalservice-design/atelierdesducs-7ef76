@@ -96,23 +96,6 @@ const Welcome = () => {
             Nos Spécialités
           </h3>
           
-          {/* Les Viandes */}
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="order-2 md:order-1">
-              <img 
-                src={viandesImage} 
-                alt="Viandes de qualité professionnelle" 
-                className="rounded-2xl shadow-2xl w-full h-auto object-cover"
-              />
-            </div>
-            <div className="order-1 md:order-2 space-y-4">
-              <h4 className="text-2xl font-semibold text-primary">Les Viandes</h4>
-              <p className="text-muted-foreground text-lg">
-                Toutes nos viandes sont travaillées à façon, piécées et transformées à Nantes par une équipe de bouchers professionnels.
-              </p>
-            </div>
-          </div>
-
           {/* Les Poissons */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-1 space-y-4">
@@ -144,6 +127,23 @@ const Welcome = () => {
               <p className="text-muted-foreground text-lg">
                 Tous nos produits sont fumés au bois de hêtre dans notre atelier à Nantes. Méthode artisanale de salage à la main au sel de Guérande.
               </p>
+            </div>
+          </div>
+
+          {/* Les Viandes */}
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-1 space-y-4">
+              <h4 className="text-2xl font-semibold text-primary">Les Viandes</h4>
+              <p className="text-muted-foreground text-lg">
+                Toutes nos viandes sont travaillées à façon, piécées et transformées à Nantes par une équipe de bouchers professionnels.
+              </p>
+            </div>
+            <div className="order-2">
+              <img 
+                src={viandesImage} 
+                alt="Viandes de qualité professionnelle" 
+                className="rounded-2xl shadow-2xl w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>

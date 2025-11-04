@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";
-import logo from "@/assets/logo.png";
+import Navbar from "@/components/Navbar";
 
 // Import product images
 import dosCabillaud from "@/assets/dos-cabillaud.jpg";
@@ -15,6 +15,8 @@ import thonFume from "@/assets/thon-fume.jpg";
 import truiteFumee from "@/assets/truite-fumee.jpg";
 import viandesImg from "@/assets/viandes.jpg";
 import entrecoteFumee from "@/assets/entrecote-fumee.jpg";
+import rotiBoeuf from "@/assets/roti-boeuf.jpg";
+import jarretAgneau from "@/assets/jarret-agneau.jpg";
 
 const Products = () => {
   const fishProducts = [
@@ -35,35 +37,8 @@ const Products = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header avec navigation */}
-      <header className="bg-primary/95 backdrop-blur-sm sticky top-0 z-50 shadow-lg">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center space-x-4 hover:opacity-80 transition-opacity">
-              <img src={logo} alt="L'Atelier des Ducs" className="w-16 h-16" />
-              <span className="text-2xl font-bold text-primary-foreground">L'Atelier des Ducs</span>
-            </Link>
-            <nav className="hidden md:flex space-x-8">
-              <Link to="/" className="text-primary-foreground hover:text-accent transition-colors font-medium">
-                Accueil
-              </Link>
-              <Link to="/produits" className="text-accent font-bold">
-                Nos Produits
-              </Link>
-              <Link 
-                to="/#contact" 
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.location.href = '/#contact';
-                }}
-                className="text-primary-foreground hover:text-accent transition-colors font-medium"
-              >
-                Contact
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      {/* Use Navbar component */}
+      <Navbar />
 
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-primary via-primary/95 to-primary/90">
@@ -179,7 +154,7 @@ const Products = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Entrecôte Fumée */}
             <div className="group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 animate-fade-in bg-card border border-border">
               <div className="aspect-square overflow-hidden">
@@ -202,25 +177,47 @@ const Products = () => {
               </div>
             </div>
 
-            {/* Image générique viandes */}
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-card border border-border">
+            {/* Rôti de Boeuf */}
+            <div className="group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 animate-fade-in bg-card border border-border" style={{ animationDelay: '0.1s' }}>
               <div className="aspect-square overflow-hidden">
                 <img
-                  src={viandesImg}
-                  alt="Les Viandes"
-                  className="w-full h-full object-cover"
+                  src={rotiBoeuf}
+                  alt="Rôti de Boeuf"
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/40 to-transparent flex items-end">
-                <div className="p-8 w-full">
-                  <h3 className="text-3xl font-bold text-primary-foreground mb-4">
-                    Notre Gamme de Viandes Premium
-                  </h3>
-                  <div className="h-1 w-16 bg-accent mb-4" />
-                  <p className="text-lg text-primary-foreground/90">
-                    Découvrez notre sélection de viandes de qualité supérieure
-                  </p>
-                </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                <h3 className="text-2xl font-bold text-primary-foreground mb-2">Rôti de Boeuf</h3>
+                <div className="h-1 w-16 bg-accent mb-3" />
+                <p className="text-primary-foreground/90 text-sm">
+                  Qualité premium • Fraîcheur garantie
+                </p>
+              </div>
+              <div className="absolute top-6 left-6 bg-accent text-accent-foreground px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                Rôti de Boeuf
+              </div>
+            </div>
+
+            {/* Jarret d'Agneau */}
+            <div className="group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 animate-fade-in bg-card border border-border" style={{ animationDelay: '0.2s' }}>
+              <div className="aspect-square overflow-hidden">
+                <img
+                  src={jarretAgneau}
+                  alt="Jarret d'Agneau"
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                <h3 className="text-2xl font-bold text-primary-foreground mb-2">Jarret d'Agneau</h3>
+                <div className="h-1 w-16 bg-accent mb-3" />
+                <p className="text-primary-foreground/90 text-sm">
+                  Qualité premium • Fraîcheur garantie
+                </p>
+              </div>
+              <div className="absolute top-6 left-6 bg-accent text-accent-foreground px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                Jarret d'Agneau
               </div>
             </div>
           </div>

@@ -7,13 +7,18 @@ const Navbar = () => {
 
   const scrollToContact = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
+    const currentPath = window.location.pathname;
+    
+    if (currentPath !== '/') {
+      // Si on n'est pas sur la page d'accueil, on navigue vers l'accueil puis on scroll
+      window.location.href = '/#contact';
+    } else {
+      // Si on est déjà sur la page d'accueil, on scroll directement
       const contactSection = document.getElementById('contact');
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: 'smooth' });
       }
-    }, 100);
+    }
   };
 
   return (
