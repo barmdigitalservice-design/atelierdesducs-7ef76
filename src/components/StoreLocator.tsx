@@ -89,7 +89,9 @@ const StoreLocator = () => {
 
   useEffect(() => {
     return () => {
-      map.current?.remove();
+      if (map.current && map.current.getContainer()) {
+        map.current.remove();
+      }
     };
   }, []);
 
