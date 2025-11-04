@@ -3,21 +3,18 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { stores } from '@/data/stores';
 import { MapPin } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+
+const MAPBOX_TOKEN = 'pk.eyJ1IjoiYmFybWRpZ2l0YWwiLCJhIjoiY21oa2t2cjBwMWxlODJrcXR0MjltNjdueCJ9.kX63PuIUbaTXrnOHC6gwGw';
 
 const StoreLocator = () => {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
-  const [mapboxToken, setMapboxToken] = useState('');
-  const [showTokenInput, setShowTokenInput] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const initializeMap = async (token: string) => {
-    if (!mapContainer.current || !token) return;
+  const initializeMap = async () => {
+    if (!mapContainer.current) return;
 
-    setIsLoading(true);
-    mapboxgl.accessToken = token;
+    mapboxgl.accessToken = MAPBOX_TOKEN;
 
     // Initialize map centered on Nantes
     map.current = new mapboxgl.Map({
@@ -35,7 +32,7 @@ const StoreLocator = () => {
         const response = await fetch(
           `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
             store.address
-          )}.json?access_token=${token}&limit=1`
+          )}.json?access_token=${MAPBOX_TOKEN}&limit=1`
         );
         const data = await response.json();
 
@@ -77,17 +74,11 @@ const StoreLocator = () => {
     }
 
     setIsLoading(false);
-    setShowTokenInput(false);
-  };
-
-  const handleSubmitToken = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (mapboxToken.trim()) {
-      initializeMap(mapboxToken.trim());
-    }
   };
 
   useEffect(() => {
+    initializeMap();
+    
     return () => {
       if (map.current && map.current.getContainer()) {
         map.current.remove();
@@ -111,39 +102,7 @@ const StoreLocator = () => {
           </p>
         </div>
 
-        {showTokenInput && (
-          <div className="max-w-md mx-auto mb-8 p-6 bg-card rounded-lg shadow-lg border">
-            <h3 className="text-lg font-semibold mb-4 text-foreground">
-              Configuration de la carte
-            </h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Veuillez entrer votre clé API Mapbox pour afficher la carte interactive.
-              <br />
-              <a 
-                href="https://account.mapbox.com/access-tokens/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                Obtenir une clé API Mapbox →
-              </a>
-            </p>
-            <form onSubmit={handleSubmitToken} className="space-y-4">
-              <Input
-                type="text"
-                placeholder="pk.eyJ1Ijo..."
-                value={mapboxToken}
-                onChange={(e) => setMapboxToken(e.target.value)}
-                className="font-mono text-sm"
-              />
-              <Button type="submit" className="w-full" disabled={!mapboxToken.trim()}>
-                Afficher la carte
-              </Button>
-            </form>
-          </div>
-        )}
-
-        <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ height: showTokenInput ? '400px' : '600px' }}>
+        <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ height: '600px' }}>
           {isLoading && (
             <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-10">
               <div className="text-center space-y-3">
@@ -155,13 +114,11 @@ const StoreLocator = () => {
           <div ref={mapContainer} className="absolute inset-0" />
         </div>
 
-        {!showTokenInput && (
-          <div className="mt-8 text-center">
-            <p className="text-sm text-muted-foreground">
-              {stores.length} points de vente disponibles
-            </p>
-          </div>
-        )}
+        <div className="mt-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            {stores.length} points de vente disponibles
+          </p>
+        </div>
       </div>
     </section>
   );
