@@ -5,17 +5,14 @@ import { stores } from '@/data/stores';
 import { MapPin } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-
 const StoreLocator = () => {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapboxToken, setMapboxToken] = useState('');
   const [showTokenInput, setShowTokenInput] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-
   const initializeMap = async (token: string) => {
     if (!mapContainer.current || !token) return;
-
     setIsLoading(true);
     mapboxgl.accessToken = token;
 
@@ -23,22 +20,17 @@ const StoreLocator = () => {
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
       style: 'mapbox://styles/mapbox/light-v11',
-      center: [-1.553621, 47.218371], // Nantes coordinates
-      zoom: 10,
+      center: [-1.553621, 47.218371],
+      // Nantes coordinates
+      zoom: 10
     });
-
     map.current.addControl(new mapboxgl.NavigationControl(), 'top-right');
 
     // Geocode each store address and add markers
     for (const store of stores) {
       try {
-        const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-            store.address
-          )}.json?access_token=${token}&limit=1`
-        );
+        const response = await fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(store.address)}.json?access_token=${token}&limit=1`);
         const data = await response.json();
-
         if (data.features && data.features.length > 0) {
           const [lng, lat] = data.features[0].center;
 
@@ -48,7 +40,6 @@ const StoreLocator = () => {
           el.style.width = '30px';
           el.style.height = '30px';
           el.style.cursor = 'pointer';
-          
           const markerIcon = document.createElement('div');
           markerIcon.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="hsl(var(--primary))" stroke="white" stroke-width="2">
@@ -59,42 +50,33 @@ const StoreLocator = () => {
           el.appendChild(markerIcon);
 
           // Create popup
-          const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
-            `<div class="p-2">
+          const popup = new mapboxgl.Popup({
+            offset: 25
+          }).setHTML(`<div class="p-2">
               <h3 class="font-semibold text-base mb-1">${store.name}</h3>
               <p class="text-sm text-muted-foreground">${store.address}</p>
-            </div>`
-          );
-
-          new mapboxgl.Marker(el)
-            .setLngLat([lng, lat])
-            .setPopup(popup)
-            .addTo(map.current!);
+            </div>`);
+          new mapboxgl.Marker(el).setLngLat([lng, lat]).setPopup(popup).addTo(map.current!);
         }
       } catch (error) {
         console.error(`Error geocoding ${store.name}:`, error);
       }
     }
-
     setIsLoading(false);
     setShowTokenInput(false);
   };
-
   const handleSubmitToken = (e: React.FormEvent) => {
     e.preventDefault();
     if (mapboxToken.trim()) {
       initializeMap(mapboxToken.trim());
     }
   };
-
   useEffect(() => {
     return () => {
       map.current?.remove();
     };
   }, []);
-
-  return (
-    <section className="py-20 px-6 bg-muted/30">
+  return <section className="py-20 px-6 bg-muted/30">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center space-y-6 mb-12">
           <div className="flex items-center justify-center gap-3">
@@ -109,60 +91,43 @@ const StoreLocator = () => {
           </p>
         </div>
 
-        {showTokenInput && (
-          <div className="max-w-md mx-auto mb-8 p-6 bg-card rounded-lg shadow-lg border">
+        {showTokenInput && <div className="max-w-md mx-auto mb-8 p-6 bg-card rounded-lg shadow-lg border">
             <h3 className="text-lg font-semibold mb-4 text-foreground">
               Configuration de la carte
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
               Veuillez entrer votre clé API Mapbox pour afficher la carte interactive.
               <br />
-              <a 
-                href="https://account.mapbox.com/access-tokens/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
+              <a href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                 Obtenir une clé API Mapbox →
               </a>
             </p>
             <form onSubmit={handleSubmitToken} className="space-y-4">
-              <Input
-                type="text"
-                placeholder="pk.eyJ1Ijo..."
-                value={mapboxToken}
-                onChange={(e) => setMapboxToken(e.target.value)}
-                className="font-mono text-sm"
-              />
+              <Input type="text" placeholder="pk.eyJ1Ijo..." value={mapboxToken} onChange={e => setMapboxToken(e.target.value)} className="font-mono text-sm" />
               <Button type="submit" className="w-full" disabled={!mapboxToken.trim()}>
                 Afficher la carte
               </Button>
             </form>
-          </div>
-        )}
+          </div>}
 
-        <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ height: showTokenInput ? '400px' : '600px' }}>
-          {isLoading && (
-            <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-10">
+        <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{
+        height: showTokenInput ? '400px' : '600px'
+      }}>
+          {isLoading && <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-10">
               <div className="text-center space-y-3">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
                 <p className="text-muted-foreground">Chargement des points de vente...</p>
               </div>
-            </div>
-          )}
-          <div ref={mapContainer} className="absolute inset-0" />
+            </div>}
+          <div ref={mapContainer} className="absolute inset-0 bg-indigo-950" />
         </div>
 
-        {!showTokenInput && (
-          <div className="mt-8 text-center">
+        {!showTokenInput && <div className="mt-8 text-center">
             <p className="text-sm text-muted-foreground">
               {stores.length} points de vente disponibles
             </p>
-          </div>
-        )}
+          </div>}
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default StoreLocator;
