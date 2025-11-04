@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Welcome from "@/components/Welcome";
+import StoreLocator from "@/components/StoreLocator";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
@@ -10,6 +11,7 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Welcome />
+      <StoreLocator />
       <ContactForm />
       <Footer />
     </div>
