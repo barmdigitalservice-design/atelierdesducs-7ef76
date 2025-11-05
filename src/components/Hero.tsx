@@ -27,8 +27,8 @@ const Hero = () => {
               Bienvenue à L'Atelier des Ducs
             </h1>
             <div className="h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-accent to-transparent" />
-            <p className="text-xl md:text-2xl text-primary-foreground/90 font-light leading-relaxed max-w-4xl mx-auto">
-              Au cœur du Marché d'intérêt national de Nantes (Rezé), lieu incontournable de la gastronomie locale, la Maison Berjac, véritable référence dans les métiers de bouche, sélectionne et transforme des produits de qualité pour les professionnels depuis plus de 40 ans.
+            <p className="text-xl md:text-2xl text-primary-foreground/90 font-light leading-relaxed">
+              Savoir-Faire Professionnel depuis 1981
             </p>
           </div>
         </div>

@@ -8,6 +8,13 @@ const Welcome = () => {
   return (
     <section className="py-20 px-6 bg-background">
       <div className="container mx-auto max-w-6xl">
+        
+        {/* Introduction Text */}
+        <div className="text-center mb-16 max-w-4xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+            Au cœur du Marché d'intérêt national de Nantes (Rezé), lieu incontournable de la gastronomie locale, la Maison Berjac, véritable référence dans les métiers de bouche, sélectionne et transforme des produits de qualité pour les professionnels depuis plus de 40 ans.
+          </p>
+        </div>
 
         {/* Nos Engagements Section */}
         <div className="mb-20">
