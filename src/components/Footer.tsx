@@ -22,7 +22,9 @@ const Footer = () => {
             </p>
             <div className="flex space-x-6">
               <a 
-                href="#" 
+                href="https://www.facebook.com/share/1DDjqVe7xd/?mibextid=wwXIfr" 
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-primary-foreground/60 hover:text-accent transition-colors"
                 aria-label="Facebook"
               >
@@ -31,7 +33,9 @@ const Footer = () => {
                 </svg>
               </a>
               <a 
-                href="#" 
+                href="https://www.instagram.com/latelierdesducs?igsh=MWQ0ZnpoMnhwaW04cw==" 
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-primary-foreground/60 hover:text-accent transition-colors"
                 aria-label="Instagram"
               >
