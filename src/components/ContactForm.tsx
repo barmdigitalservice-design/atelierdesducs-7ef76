@@ -129,17 +129,7 @@ const ContactForm = () => {
               </div>
             </div>
 
-            <div className="bg-primary text-primary-foreground p-8 rounded-2xl shadow-xl">
-              <h4 className="text-xl font-bold mb-3">Horaires d'ouverture</h4>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span>Lundi - Vendredi</span>
-                  <span className="font-semibold">8h - 17h</span>
-                </div>
-                
-                
-              </div>
-            </div>
+            
           </div>
         </div>
       </div>
