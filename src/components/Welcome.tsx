@@ -1,4 +1,3 @@
-import viandesImage from "@/assets/viandes.jpg";
 import poissonsImage from "@/assets/poissons.jpg";
 import fumesImage from "@/assets/fumes.jpg";
 import engagement1 from "@/assets/engagement-1.jpg";
@@ -9,20 +8,6 @@ const Welcome = () => {
   return (
     <section className="py-20 px-6 bg-background">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center space-y-6 animate-fade-in mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary">
-            Bienvenue chez L'Atelier des Ducs
-          </h2>
-          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-accent via-accent to-transparent" />
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Au cœur du Marché d'intérêt national de Nantes (Rezé), et incontournable de la gastronomie locale, la Maison Berjac, 
-            véritable référence dans ses métiers de bouche, sélectionne et transforme des produits de qualité pour les professionnels 
-            depuis plus de 40 ans.
-          </p>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Une expérience professionnelle que nous souhaitons mettre aujourd'hui au service des particuliers.
-          </p>
-        </div>
 
         {/* Nos Engagements Section */}
         <div className="mb-20">
@@ -101,7 +86,10 @@ const Welcome = () => {
             <div className="order-1 space-y-4">
               <h4 className="text-2xl font-semibold text-primary">Les Poissons</h4>
               <p className="text-muted-foreground text-lg">
-                Nos poissons proviennent d'achats effectués directement en criée. Sélectionnés et travaillés par nos équipes de poissonniers à Nantes.
+                Sélection rigoureuse de poissons frais, préparés avec expertise
+              </p>
+              <p className="text-muted-foreground text-base">
+                Préparés par des professionnels.
               </p>
             </div>
             <div className="order-2">
@@ -130,22 +118,6 @@ const Welcome = () => {
             </div>
           </div>
 
-          {/* Les Viandes */}
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="order-1 space-y-4">
-              <h4 className="text-2xl font-semibold text-primary">Les Viandes</h4>
-              <p className="text-muted-foreground text-lg">
-                Toutes nos viandes sont travaillées à façon, piécées et transformées à Nantes par une équipe de bouchers professionnels.
-              </p>
-            </div>
-            <div className="order-2">
-              <img 
-                src={viandesImage} 
-                alt="Viandes de qualité professionnelle" 
-                className="rounded-2xl shadow-2xl w-full h-auto object-cover"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>

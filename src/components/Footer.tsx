@@ -4,47 +4,13 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground py-12 px-6">
       <div className="container mx-auto">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="flex justify-center mb-8">
           {/* Logo and Description */}
-          <div className="space-y-4">
-            <img src={logo} alt="ADD NANTES" className="w-24 h-24" />
+          <div className="space-y-4 text-center">
+            <img src={logo} alt="ADD NANTES" className="w-24 h-24 mx-auto" />
             <p className="text-sm text-primary-foreground/80">
-              L'Atelier des Ducs - Artisans passionnés depuis Nantes
+              L'Atelier des Ducs - Artisans passionnés
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-bold text-lg mb-4 text-accent">Liens rapides</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#accueil" className="hover:text-accent transition-colors">
-                  Accueil
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-accent transition-colors">
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a href="#mentions-legales" className="hover:text-accent transition-colors">
-                  Mentions légales
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-bold text-lg mb-4 text-accent">Contact</h3>
-            <ul className="space-y-2 text-sm text-primary-foreground/80">
-              <li>contact@latelierdesducs.fr</li>
-              <li>02 51 72 92 44</li>
-              <li>MiN de Nantes Métropole</li>
-              <li>71, boulevard Alfred Nobel</li>
-              <li>44400 Rezé</li>
-            </ul>
           </div>
         </div>
 
